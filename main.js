@@ -3,24 +3,34 @@ let uurl = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/cur
 let EBtn = document.querySelector("#exchangeBtn") ;
 let Rate ;
 let userEntry = document.querySelector("#userEntry") ;
-    let NewValue = userEntry.valueAsNumber ; 
+let currency = document.querySelector("#currency") ;
+let exchangeData ;
 
 const GetCurrencyExchange = async() => {
     let response = await fetch(uurl);
-    let exchangeData = await response.json();
-    
-     Rate = exchangeData.eur.inr
-    console.log(Rate)
-    
-    // console.log(exchangeData)    
-    NewValue = NewValue*Rate ; 
-    console.log(NewValue)
+    exchangeData = await response.json();
+    Rate = exchangeData.eur.inr
+    // console.log(Rate)
+    // console.log(exchangeData)   
 }
 
 GetCurrencyExchange()
 
 EBtn.addEventListener("click" , () => {
-    resultBox.innerText = `inr to usd Exchange value is ${NewValue}`
+    let UserCurrency = currency.value
+    let NewValue = userEntry.valueAsNumber ;
+    NewValue = NewValue*Rate ; 
+    resultBox.innerText = ` Eur to ${UserCurrency} Exchange value is ${Math.round(NewValue)}`
+    // console.log(NewValue)
+})
+
+
+currency.addEventListener("click" , () => {
+    let UserCurrency = currency.value ; 
+    // console.log(UserCurrency)
+    Rate = exchangeData?.eur?.[UserCurrency] ;
+    
+    // console.log(Rate)
 })
 
 
