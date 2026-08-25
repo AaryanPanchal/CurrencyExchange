@@ -1,36 +1,35 @@
-let resultBox = document.querySelector("#Value") ;
-let uurl = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json"
-let EBtn = document.querySelector("#exchangeBtn") ;
-let Rate ;
-let userEntry = document.querySelector("#userEntry") ;
-let currency = document.querySelector("#currency") ;
-let exchangeData ;
+//  make the async function again 
+// remove the Ebtn 
+// modify addEventlistener 
+//add commas to final answer 
 
-const GetCurrencyExchange = async() => {
+
+let resultBox = document.querySelector("#resultBox") 
+let ExchangeBtn = document.querySelector("#exchangeBtn") 
+let To = document.querySelector("#ToCurr") 
+let from = document.querySelector("#FromCurr")
+// let uurl = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR";
+
+let Input = document.querySelector("#amount")
+
+
+const GetCurrencyExchange = async () => {
+  let toCurrency = To.value;
+  let fromCurrency = from.value;
+  let inputVal = parseFloat(Input.value);
+
+  const uurl = `https://api.frankfurter.dev/v1/latest?base=${fromCurrency}&symbols=${toCurrency}`;
+
+  try {
     let response = await fetch(uurl);
-    exchangeData = await response.json();
-    Rate = exchangeData.eur.inr
-    // console.log(Rate)
-    // console.log(exchangeData)   
-}
+    let finalResponse = await response.json();
+    let rate = finalResponse.rates[toCurrency];
+    let result = rate * inputVal;
+    console.log(result);
+    resultBox.innerText = `${fromCurrency} to ${toCurrency} is ${result}` ;
+  } catch (err) {
+    console.log("api not found", err);
+  }
+};
 
-GetCurrencyExchange()
-
-EBtn.addEventListener("click" , () => {
-    let UserCurrency = currency.value
-    let NewValue = userEntry.valueAsNumber ;
-    NewValue = NewValue*Rate ; 
-    resultBox.innerText = ` Eur to ${UserCurrency} Exchange value is ${Math.round(NewValue)}`
-    // console.log(NewValue)
-})
-
-
-currency.addEventListener("click" , () => {
-    let UserCurrency = currency.value ; 
-    // console.log(UserCurrency)
-    Rate = exchangeData?.eur?.[UserCurrency] ;
-    
-    // console.log(Rate)
-})
-
-
+ExchangeBtn.addEventListener("click", GetCurrencyExchange);
