@@ -1,11 +1,17 @@
-export default function ToList() {
+
+
+export default function ToList(props) {
     return (
     <>
         <label>to </label>
-        <select name="currency">
+        <select id={props.id} name="currency" onChange={props.onChange}>
         <option value="" > choose a currency </option>
-        <option option-value="INR">ruppee</option>
-        <option option-value="USD">dollar</option>
+        <option value="INR">Indian Ruppee</option>
+        <option value="USD">American Dollar</option>
+        <option value="EUR">euro</option>
+        <option value="JPY">Japanese Yen</option>
+        <option value="AED">United Arab Emirates Dirham</option>
+        <option value="CNY">Chinese Renminbi Yuan</option>
         </select>
     </>
     )
